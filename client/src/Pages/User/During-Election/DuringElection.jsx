@@ -57,7 +57,7 @@ function DuringElection() {
                     type="button"
                     onClick={() => handleVote(position)}
                     aria-label={`Vote for ${position.title}`}
-                    className="mx-auto w-full max-w-[220px] rounded-full bg-[#171717] px-5 py-3 text-[0.82rem] font-semibold tracking-[0.04em] text-white transition duration-200 hover:bg-[#054bbd] focus:outline-none focus:ring-2 focus:ring-[#0865FF]/50"
+                    className="mx-auto w-full max-w-[220px] rounded-full bg-linear-to-b from-[#474747] to-[#131313] px-5 py-3 text-[0.82rem] font-semibold tracking-[0.04em] text-white transition duration-200 hover:bg-[#054bbd] focus:outline-none focus:ring-2 focus:ring-[#0865FF]/50"
                   >
                     VOTE
                   </button>

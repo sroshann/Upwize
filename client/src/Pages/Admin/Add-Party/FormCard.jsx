@@ -152,7 +152,7 @@ function FormCard() {
                 {/* Submit button */}
                 <button
                     type="submit"
-                    className="w-full bg-[#1a1a2e] hover:bg-[#0101DB] text-white font-semibold text-sm md:text-base py-3.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 mt-1"
+                    className="w-full bg-linear-to-b from-[#474747] to-[#131313] hover:bg-[#0101DB] text-white font-semibold text-sm md:text-base py-3.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 mt-1"
                 >Create association</button>
             </form>
         </div>

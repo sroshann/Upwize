@@ -5,10 +5,15 @@ import toast from 'react-hot-toast'
 import { toastStyle } from '../../lib/toast.lib'
 import { useRemovePosition } from '../../hooks/admin/before-election.hook'
 
-function AddedPositions({ positions }) {
+/**
+ * @param { Array } association It is the list items to be displayed
+ * @param { boolean } edit It defines whether this component is rendered for recently added or total 
+ * @returns 
+ */
+function AddedPositions({ positions, edit = false }) {
 
     const { mutate } = useRemovePosition()
-    const handleRemoveParty = (id) => {
+    const handleRemove = (id) => {
 
         toast.loading('Removing position', { id:'remove-position', style: toastStyle })
         mutate( id )
@@ -94,12 +99,19 @@ function AddedPositions({ positions }) {
                                 {item.description || <span className="italic text-[#aaa]">No description provided.</span>}
                             </p>
 
-                            {/* Remove button */}
-                            <button
-                                type="button"
-                                onClick={() => handleRemoveParty(item._id)}
-                                className="w-full mt-auto bg-[#1a1a2e] hover:bg-red-600 text-white text-sm font-semibold py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-red-500/20 hover:-translate-y-0.5 cursor-pointer"
-                            >Remove</button>
+                            <section className='flex gap-x-2'>
+
+                                { edit && <button
+                                    type="button"
+                                    className={`w-full mt-auto bg-linear-to-b from-[#474747] to-[#131313] hover:from-blue-600 hover:to-blue-800 text-white text-sm font-semibold py-2.5 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer ${edit ? "rounded-2xl" : "rounded-full"}`}
+                                    >Edit</button> }
+                                <button
+                                    type="button"
+                                    onClick={() => handleRemove(item?._id)}
+                                    className={`w-full mt-auto bg-linear-to-b from-[#474747] to-[#131313] hover:from-red-600 hover:to-red-800 text-white text-sm font-semibold py-2.5 rounded-2xl transition-all duration-1000 hover:-translate-y-0.5 cursor-pointer ${edit ? "rounded-2xl" : "rounded-full"}`}
+                                >Remove</button>
+
+                            </section>
                         </div>
                     ))}
                 </div>

@@ -3,10 +3,10 @@ export const pages = [
         group: 'Admin',
         items: [
             { label: 'Before Election', path: '/admin/before-election' },
-            { label: 'Add Party', path: '/admin/add-party' },
-            { label: 'Add Position', path: '/admin/add-position' },
-            { label: 'Add Guidelines', path: '/admin/add-guidelines' },
-            { label: 'Add Candidate', path: '/admin/add-candidate' },
+            { label: 'Manage associations', path: '/admin/manage/associations' },
+            { label: 'Manage positions', path: '/admin/manage/positions' },
+            { label: 'Add Guidelines', path: '/admin/add/guidelines' },
+            { label: 'Add Candidate', path: '/admin/add/candidate' },
         ],
     },
     {

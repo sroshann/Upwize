@@ -311,7 +311,7 @@ export default function AddCandidate() {
                         <button
                             type="submit"
                             disabled={isPending}
-                            className="w-full bg-[#000000] hover:bg-[#0101DB] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-[15px] py-4 rounded-2xl transition-colors duration-300 tracking-wide mt-1"
+                            className="w-full bg-linear-to-b from-[#474747] to-[#131313] hover:bg-[#0101DB] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-[15px] py-4 rounded-2xl transition-colors duration-300 tracking-wide mt-1"
                         >
                             {isPending ? 'Creating...' : 'Create Candidate'}
                         </button>

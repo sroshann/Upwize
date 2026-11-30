@@ -110,7 +110,7 @@ function PositionElection() {
                     onClick={() =>
                       console.log('Selected candidate:', candidate)
                     }
-                    className="mt-3 w-full rounded-full bg-gradient-to-b from-[#414141] to-[#101010] px-4 py-[clamp(8px,1vw,12px)] text-sm font-semibold text-white transition hover:opacity-90"
+                    className="mt-3 w-full rounded-full bg-linear-to-b from-[#474747] to-[#131313] px-4 py-[clamp(8px,1vw,12px)] text-sm font-semibold text-white transition hover:opacity-90"
                   >
                     VOTE
                   </button>

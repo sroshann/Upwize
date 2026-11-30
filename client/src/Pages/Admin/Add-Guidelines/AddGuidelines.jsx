@@ -196,7 +196,7 @@ function FormCard({ formData, handleChange, handleSubmit, submitted }) {
                 {/* Submit button */}
                 <button
                     type="submit"
-                    className="w-full bg-[#000000] hover:bg-[#0865FF] text-white font-semibold text-[15px] py-4 rounded-xl transition-colors duration-300 mt-1 tracking-wide"
+                    className="w-full bg-linear-to-b from-[#474747] to-[#131313] hover:bg-[#0865FF] text-white font-semibold text-[15px] py-4 rounded-xl transition-colors duration-300 mt-1 tracking-wide"
                 >
                     Add guideline
                 </button>
@@ -206,4 +206,4 @@ function FormCard({ formData, handleChange, handleSubmit, submitted }) {
     )
 }
 
-export default AddGuidelines
+export default AddGuidelines

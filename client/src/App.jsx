@@ -1,9 +1,8 @@
 import { Routes, Route, useLocation } from "react-router-dom"
 import { lazy, Suspense, useEffect } from "react"
-import toast, { Toaster } from "react-hot-toast"
+import { Toaster } from "react-hot-toast"
 import { useGetAssociations, useGetPositions } from "./hooks/admin/before-election.hook"
 import { queryKeys } from "./lib/tanstack"
-import { toastStyle } from "./lib/toast.lib"
 
 const Navbar = lazy( () => import('./components/Navbar/Navbar') )
 const Footer = lazy( () => import('./components/Footer/Footer') )
@@ -17,6 +16,8 @@ const ViewCandidate = lazy( () => import('./Pages/User/ViewCandiate/View-Candida
 const AddGuidelines = lazy( () => import('./Pages/Admin/Add-Guidelines/AddGuidelines') )
 const Login = lazy( () => import('./Pages/Login/login') )
 const AddCandidate = lazy( () => import('./Pages/Admin/Add-Candidate/AddCandidate') )
+const ManageParties = lazy( () => import('./Pages/Admin/Manage-Parties/ManageParties') )
+const ManagePositions = lazy( () => import('./Pages/Admin/Manage-Positions/ManagePositions') )
 
 function App() {
 
@@ -53,10 +54,12 @@ function App() {
                     {/* Admin */}
                     <Route path="/" element={<BeforeElection />} />
                     <Route path="/admin/before-election" element={<BeforeElection />} />
-                    <Route path="/admin/add-party" element={<AddParty />} />
-                    <Route path="/admin/add-position" element={<AddPositions />} />
-                    <Route path="/admin/add-guidelines" element={<AddGuidelines />} />
-                    <Route path="/admin/add-candidate" element={<AddCandidate />} />
+                    <Route path="/admin/add/party" element={<AddParty />} />
+                    <Route path="/admin/add/position" element={<AddPositions />} />
+                    <Route path="/admin/add/guidelines" element={<AddGuidelines />} />
+                    <Route path="/admin/add/candidate" element={<AddCandidate />} />
+                    <Route path="/admin/manage/associations" element={<ManageParties />} />
+                    <Route path="/admin/manage/positions" element={<ManagePositions />} />
 
                     {/* User */}
                     <Route path="/user/before-election" element={<UserBeforeElection />} />

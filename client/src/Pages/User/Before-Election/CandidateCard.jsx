@@ -66,7 +66,7 @@ function CandidateCard({
             <Link
                 to="/user/before-election/view-candidate"
                 state={{ candidate: candidateData }}
-                className="w-full py-1 sm:py-2 md:py-2.5 px-1 sm:px-3 md:px-4 bg-gradient-to-b from-[#2a2a2a] to-[#0a0a0a] hover:from-[#0865FF] hover:to-[#054bbd] text-white text-[8px] sm:text-xs font-semibold rounded-full text-center transition-colors duration-200 mt-auto shadow-sm tracking-tight sm:tracking-normal whitespace-nowrap"
+                className="w-full py-1 sm:py-2 md:py-2.5 px-1 sm:px-3 md:px-4 bg-linear-to-b from-[#474747] to-[#131313] hover:from-[#0865FF] hover:to-[#054bbd] text-white text-[8px] sm:text-xs font-semibold rounded-full text-center transition-colors duration-200 mt-auto tracking-tight sm:tracking-normal whitespace-nowrap"
             >
                 View Candidate
             </Link>
