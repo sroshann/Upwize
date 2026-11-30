@@ -1,9 +1,9 @@
-import { labelOf } from '../../../utils/display.utils'
-import { GENDER_OPTIONS, CATEGORY_OPTIONS } from './AddPositionData'
-import { PROGRAM_OPTIONS, DEPARTMENT_OPTIONS } from '../../../constants/collegeData.constant'
+import { labelOf } from '../../utils/display.utils'
+import { GENDER_OPTIONS, CATEGORY_OPTIONS } from './AddedPositionData'
+import { PROGRAM_OPTIONS, DEPARTMENT_OPTIONS } from '../../constants/collegeData.constant'
 import toast from 'react-hot-toast'
-import { toastStyle } from '../../../lib/toast.lib'
-import { useRemovePosition } from '../../../hooks/admin/before-election.hook'
+import { toastStyle } from '../../lib/toast.lib'
+import { useRemovePosition } from '../../hooks/admin/before-election.hook'
 
 function AddedPositions({ positions }) {
 

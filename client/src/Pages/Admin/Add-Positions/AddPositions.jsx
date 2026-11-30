@@ -1,7 +1,7 @@
 ﻿import backgroundImage from "../../../assets/Common/Shape Image.png"
 import { BULLET_POINTS } from "./AddPositionData"
 import FormCard from "./FormCard"
-import AddedPositions from "./AddedPositions"
+import AddedPositions from "../../../components/Added positions/AddedPositions"
 import { useGetRecentPositions } from "../../../hooks/admin/before-election.hook"
 import { useEffect } from "react"
 import { queryClient, queryKeys } from "../../../lib/tanstack"

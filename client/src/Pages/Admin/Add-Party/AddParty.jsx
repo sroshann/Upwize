@@ -1,7 +1,7 @@
 import backgroundImage from '../../../assets/Common/Shape Image.png'
 import { bulletPoints } from './AddPartyData'
 import FormCard from './FormCard'
-import AddedParties from './AddedParties'
+import AddedParties from '../../../components/Added parties/AddedParties'
 import { queryClient, queryKeys } from '../../../lib/tanstack'
 import { useEffect } from 'react'
 import { useGetRecentAssociations } from '../../../hooks/admin/before-election.hook'
