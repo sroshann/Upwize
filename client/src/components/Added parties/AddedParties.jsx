@@ -1,6 +1,7 @@
 import toast from 'react-hot-toast'
 import { toastStyle } from '../../lib/toast.lib'
 import { useRemoveAssociation } from '../../hooks/admin/before-election.hook'
+import { useNavigate } from 'react-router-dom'
 
 /**
  * @param { Array } association It is the list items to be displayed
@@ -10,6 +11,7 @@ import { useRemoveAssociation } from '../../hooks/admin/before-election.hook'
 function AddedParties({ associations, edit = false }) {
 
     const { mutate } = useRemoveAssociation()
+    const navigate = useNavigate()
     const handleRemove = (id) => {
 
         toast.loading('Removing association', { id: 'remove-association', style: toastStyle })
@@ -83,6 +85,7 @@ function AddedParties({ associations, edit = false }) {
 
                                 { edit && <button
                                     type="button"
+                                    onClick={ () => navigate(`/admin/add/party?edit=true&id=${ item?._id }`) }
                                     className={`w-full mt-auto bg-linear-to-b from-[#474747] to-[#131313] hover:from-blue-600 hover:to-blue-800 text-white text-sm font-semibold py-2.5 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer ${edit ? "rounded-2xl" : "rounded-full"}`}
                                     >Edit</button> }
                                 <button

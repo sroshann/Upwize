@@ -3,7 +3,7 @@ import { validateImage } from "../../util/validateFile.util.js"
 import { uploadToCloudinary } from '../../lib/cloudinary.lib.js'
 import { redisCollections, setRedisHash } from "../../lib/redis.lib.js"
 import Position from "../../models/position.model.js"
-import { deleteDocument, fetchAllData, isAlreadyInDB } from "../../util/database.js"
+import { deleteDocument, fetchAllData, getOneDocument, isAlreadyInDB, updateDocument } from "../../util/database.js"
 
 // Add association
 export const addAssociation = async (request, response) => {
@@ -125,5 +125,122 @@ export const removePosition = async ( request, response ) => {
     const { message, error } = await deleteDocument( id, Position, redisCollections.positions, 'Position' )
     if( error ) return response.status( 404 ).json({ message })
     else return response.status( 200 ).json({ message })
+
+}
+
+// Add candidate
+export const addCandidate = async (request, response) => {
+
+    try {
+
+        const {
+            firstName, lastName,
+            email, age, department, semester, batch,
+            position, association, contactNumber,
+            club, role, message
+        } = request?.body
+        let { profileImg } = request?.body
+
+        // Validate required fields
+        if (!firstName || !lastName || !email || !age || !department || !semester || !batch || !position || !association || !contactNumber)
+            return response.status(400).json({ message: 'Please fill in all required fields' })
+
+        // Validate and upload profile image
+        if (profileImg) {
+
+            const imageResult = validateImage(profileImg)
+            if (imageResult?.error) return response.status(400).json({ message: imageResult?.message })
+
+            const cloudinary = await uploadToCloudinary(imageResult?.file)
+            if (cloudinary?.error) return response.status(400).json({ message: cloudinary?.message })
+
+            profileImg = cloudinary?.url
+
+        } else return response.status(400).json({ message: 'Profile image is required' })
+
+        // Creating new candidate in DB
+        const newCandidate = new Candidate({
+
+            fullName: { firstName, lastName }, profileImg, email, age, department,
+            semester, batch, position, association, contactNumber,
+            club, role, message
+
+        })
+        await newCandidate.save()
+
+        if (newCandidate) {
+
+            const { __v, ...rest } = newCandidate.toObject()
+            // Adding new candidate to Redis cache
+            await redisClient.hSet('candidates', rest?._id.toString(), JSON.stringify(rest))
+            await redisClient.expire('candidates', 1800)
+            return response.status(200).json({
+
+                message: `Candidate '${firstName} ${lastName}' added successfully`,
+                data: rest
+
+            })
+
+        }
+
+    } catch (error) { return response.status(500).json({ message: 'Error on adding candidate' }) }
+
+}
+
+// Update association
+export const updateAssociation = async ( request, response ) => {
+
+    const { message, status } = await updateDocument( 
+        
+        Association, redisCollections.associations, 
+        request?.body, 'Association' 
+    
+    )
+    return response.status( status ).json({ message })
+
+}
+
+// Update position
+export const updatePosition = async ( request, response ) => {
+
+    const { message, status } = await updateDocument(
+
+        Position, redisCollections.positions,
+        request?.body, 'Position'
+
+    )
+    return response.status( status ).json({ message })
+
+}
+
+// Get one association
+export const getOneAssociation = async ( request, response ) => {
+
+    const { id } = request?.params
+    const { message, data, status } = await getOneDocument( 
+        
+        Association, redisCollections.associations,
+        id, 'Association'
+    
+    )
+
+    if( message ) return response.status( status ).json({ message })
+    else return response.status( status ).json({ data })
+
+}
+
+// Get one position
+export const getOnePosition = async ( request, response ) => {
+
+    const { id } = request?.params
+    const { message, data, status } = await getOneDocument( 
+        
+        Position, redisCollections.positions,
+        id, 'Position'
+    
+    )
+
+    if( message ) return response.status( status ).json({ message })
+    else return response.status( status ).json({ data })
 
 }

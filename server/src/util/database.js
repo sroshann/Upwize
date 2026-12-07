@@ -1,4 +1,4 @@
-import mongoose from 'mongoose'
+import mongoose, { model } from 'mongoose'
 import { getRedisAllData, redisClient, setRedisHashAll } from '../lib/redis.lib.js';
 
 export const connectDB = async () => {
@@ -63,7 +63,7 @@ export const fetchAllData = async ( Model, redisCollection ) => {
  * @param { Database model } Model - The model in which deletion should be performed
  * @param { string } redisCollection - The redis collection in which change should be altered
  * @param { string } content - The string that should be included in returning messages
- * @returns { { message: string, error: boolean } }
+ * @returns { message: string, error: boolean } 
  * */
 export const deleteDocument = async ( id, Model, redisCollection, content = '' ) => {
 
@@ -75,5 +75,68 @@ export const deleteDocument = async ( id, Model, redisCollection, content = '' )
         else return { message: `${ content } deleted successfully`, error: false }
 
     } catch ( error ) { return { message: `Error on removing ${ content }`, error: true } }
+
+}
+
+/** Updating a document in a collection
+ * 
+ * @param { Database model } Model The model in which updation should be performed
+ * @param { string } redisCollection The redis collection in which change should be altered
+ * @param { Object } data Updated data
+ * @param { string } content - The string that should be included in returning messages
+ * @returns { { message: string, status: number } }
+ */
+export const updateDocument = async ( Model, redisCollection, data, content = '' ) => {
+
+    try {
+
+        if( !data?._id ) return { message: 'Id is required', status: 401 }
+
+        const existing = await Model.findById( data?._id )
+        if( !existing ) return { message: `${ content } could not found`, status : 404 }
+
+        // A client can send any schema field (role, isAdmin, createdBy...)
+        // and overwrite it. It can even send a different _id
+        const { _id, createdAt, updatedAt, __v, ...updated } = data
+        existing.set( updated )
+
+        // No change with previous data
+        if( !existing.isModified() ) return { message: `${ content } updated successfully`, status : 200 }
+
+        // Deleting the redis instance of the collection, and it resetted on another fetch
+        // Standard method for avoiding data staling in cache
+        await redisClient.del( redisCollection )
+
+        await existing.save()
+        return { message: `${ content } updated successfully`, status : 200 }
+
+    } catch ( error ) { return {  message: `Error on updating ${ content }`, status : 500 } }
+
+}
+
+/** Get only document from a collection
+ * 
+ * @param { Database model } Model The model in which updation should be performed
+ * @param { string } redisCollection The redis collection in which change should be altered
+ * @param { string } docId The id of object which should be retreived
+ * @param { string } content - The string that should be included in returning messages 
+ * @returns { { message: string, status: number, data: Object } }
+ */
+export const getOneDocument = async ( Model, redisCollection, docId, content = '' ) => {
+
+    try {
+
+        // Fetching from redis
+        if( !docId ) return { message: 'ID is required', status: 400 }
+        const redisData = await redisClient.hGet( redisCollection, docId )
+        if( redisData ) return { data: JSON.parse( redisData ), status: 200 }
+
+        // Fetching from database
+        const response = await Model.findById( docId ).lean()
+        if( !response ) return { message: `${ content } not found`, status : 404 }
+        const { __v, ...rest } = response
+        return { data: rest, status: 200 }
+
+    } catch ( error ) { return { message: `Error on getting ${ content }`, status: 500 } }
 
 }

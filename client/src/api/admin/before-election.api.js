@@ -1,42 +1,60 @@
 import { axiosInstance } from "../../lib/axios.lib"
 
-// Creating new party
+/** Adding association
+ * 
+ * @param { Object } data The data to be added
+ * @returns { response?.data: Object }
+ */
 export const addAssociation = async (data) => {
 
-    const response = await axiosInstance.post('/admin/before-election/add-association', data)
+    const response = await axiosInstance.post('/admin/before-election/association', data)
     return response?.data
 
 }
 
-// Get all parties
+/** Get all association
+ * 
+ * @returns { data: Object }
+ */
 export const getAssociations = async () => {
 
-    const response = await axiosInstance.get('/admin/before-election/get-associations')
+    const response = await axiosInstance.get('/admin/before-election/association')
     const { data } = response?.data
     return data
 
 }
 
-// Remove association
+/** Removing position
+ * 
+ * @param { string } id Id of document to be deleted
+ * @returns { message: string }
+ */
 export const removeAssociation = async (id) => {
 
     // Syntax of delete is different
-    const response = await axiosInstance.delete('/admin/before-election/remove-association', { data: { id } })
+    const response = await axiosInstance.delete('/admin/before-election/association', { data: { id } })
     const { message } = response?.data
     return message
 
 }
 
-// Get all positions
+/** Get all positions
+ * 
+ * @returns { data: Object }
+ */
 export const getPositions = async () => {
 
-    const response = await axiosInstance.get('/admin/before-election/get-positions')
+    const response = await axiosInstance.get('/admin/before-election/position')
     const { data } = response?.data
     return data
 
 }
 
-// Adding candidates
+/** Adding candidate
+ * 
+ * @param { Object } data The data to be added
+ * @returns { response?.data: Object }
+ */
 export const addCandidate = async (data) => {
 
     const response = await axiosInstance.post('/admin/before-election/add-candidate', data)
@@ -44,19 +62,66 @@ export const addCandidate = async (data) => {
 
 }
 
-// Adding position
+/** Adding position
+ * 
+ * @param { Object } data The data to be added
+ * @returns { response?.data: Object }
+ */
 export const addPosition = async ( data ) => {
 
-    const response = await axiosInstance.post('/admin/before-election/add-position', data)
+    const response = await axiosInstance.post('/admin/before-election/position', data)
     return response?.data
 
 }
 
-// Removing position
+/** Removing position
+ * 
+ * @param { string } id Id of document to be deleted
+ * @returns { message: string }
+ */
 export const removePosition = async ( id ) => {
 
-    const response = await axiosInstance.delete('/admin/before-election/remove-position', { data: { id } })
+    const response = await axiosInstance.delete('/admin/before-election/position', { data: { id } })
     const { message } = response?.data
     return message
+
+}
+
+/** Update association
+ * 
+ * @param { Object } data The data to be updated
+ * @returns { message: string }
+ */
+export const updateAssociation = async( data ) => {
+
+    const response = await axiosInstance.put('/admin/before-election/association', data)
+    const { message } = response?.data
+    return message
+
+}
+
+/** Get one association
+ * @param { string } id The id of data to be fetched
+ * @returns { response?.body: Object }
+ */
+export const getOneAssociation = async ( id ) => {
+
+    if( !id ) return null
+    const response = await axiosInstance.get(`/admin/before-election/association/${ id }`)
+    const { data } =  response?.data
+    return data
+
+}
+
+/** Get one position
+ * @param { string } id The id of data to be fetched
+ * @returns { response?.body: Object }
+ */
+export const getOnePosition = async ( id ) => {
+
+    if( !id ) return null
+    const response = await axiosInstance.get(`/admin/before-election/position/${ id }`)
+    const { data } = response?.data
+    return data
 
 }

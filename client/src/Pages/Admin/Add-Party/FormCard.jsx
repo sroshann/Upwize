@@ -1,15 +1,42 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { addPartyFormik } from '../../../formik/admin/before-election.formik'
 import toast from 'react-hot-toast'
 import { toastStyle } from '../../../lib/toast.lib'
 import { validateImage } from '../../../utils/validate.utils'
+import { useSearchParams } from 'react-router-dom'
+import { useGetOneAssociation } from '../../../hooks/admin/before-election.hook'
 
 function FormCard() {
 
     const [logoPreview, setLogoPreview] = useState(null) // To preview logo
     const fileInputRef = useRef(null)
-
     const formik = addPartyFormik({ setLogoPreview, fileInputRef })
+
+    const [ queryData ] = useSearchParams() // Reading quries form url
+    const edit = queryData.get('edit') === 'true'
+    const id = queryData.get('id')
+
+    // If the option is adding then it should not triggered, it handled in api file
+    const { data: association } = useGetOneAssociation( edit ? id : null )
+    
+    useEffect( () => {
+
+        if( edit && association ) {
+
+            setLogoPreview( association?.logo )
+            formik.setValues({
+
+                fullName: association?.fullName,
+                shortName: association?.shortName,
+                color: association?.color?.[0] ?? '#0865FF',
+                description: association?.description,
+                logo: association?.logo
+
+            })
+
+        }
+
+    }, [ association ] )
 
     const handleLogoUpload = (e) => {
 
@@ -153,7 +180,7 @@ function FormCard() {
                 <button
                     type="submit"
                     className="w-full bg-linear-to-b from-[#474747] to-[#131313] hover:bg-[#0101DB] text-white font-semibold text-sm md:text-base py-3.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 mt-1"
-                >Create association</button>
+                >{ edit ? 'Update assocication' : 'Create association' }</button>
             </form>
         </div>
     )

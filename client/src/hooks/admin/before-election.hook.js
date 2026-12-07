@@ -1,8 +1,8 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import {
 
-    addAssociation, addPosition, getAssociations, getPositions, 
-    removeAssociation, removePosition
+    addAssociation, addPosition, getAssociations, getOneAssociation, 
+    getOnePosition, getPositions, removeAssociation, removePosition
 
 } from '../../api/admin/before-election.api'
 import { toastStyle } from '../../lib/toast.lib'
@@ -150,5 +150,31 @@ export const useRemovePosition = () => {
     })
 
     return { mutate }
+
+}
+
+// Get one position
+export const useGetOneAssociation = ( id ) => {
+
+    return useQuery({
+
+        queryKey: queryKeys.singleAssociation(id),
+        queryFn: () => getOneAssociation( id ),
+        staleTime: 1000 * 60 * 5, // 5 min
+
+    })
+
+}
+
+// Get one position
+export const useGetOnePosition = ( id ) => {
+
+    return useQuery({
+
+        queryKey: queryKeys.singlePosition(id),
+        queryFn: () => getOnePosition( id ),
+        staleTime: 1000 * 60 * 5, // 5 min
+
+    })
 
 }

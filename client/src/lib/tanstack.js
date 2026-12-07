@@ -16,6 +16,8 @@ export const queryKeys = {
     associations: () => ['associations'],
     rcntAssociations: () => ['associations', 'recent'],
     positions: () => ['positions'],
-    rcntPositions: () => ['positions', 'recent']
+    rcntPositions: () => ['positions', 'recent'],
+    singleAssociation: ( id ) => ['association', id],
+    singlePosition: ( id ) => ['position', id],
 
 }
