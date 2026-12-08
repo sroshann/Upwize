@@ -90,9 +90,9 @@ export const updateDocument = async ( Model, redisCollection, data, content = ''
 
     try {
 
-        if( !data?._id ) return { message: 'Id is required', status: 401 }
+        if( !data?.id ) return { message: 'Id is required', status: 401 }
 
-        const existing = await Model.findById( data?._id )
+        const existing = await Model.findById( data?.id )
         if( !existing ) return { message: `${ content } could not found`, status : 404 }
 
         // A client can send any schema field (role, isAdmin, createdBy...)

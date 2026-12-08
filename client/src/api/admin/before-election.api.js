@@ -100,6 +100,15 @@ export const updateAssociation = async( data ) => {
 
 }
 
+// Update position
+export const updatePosition = async( data ) => {
+
+    const response = await axiosInstance.put('/admin/before-election/position', data)
+    const { message } = response?.data
+    return message
+
+}
+
 /** Get one association
  * @param { string } id The id of data to be fetched
  * @returns { response?.body: Object }

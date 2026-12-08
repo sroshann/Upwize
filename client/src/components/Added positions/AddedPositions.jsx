@@ -4,6 +4,7 @@ import { PROGRAM_OPTIONS, DEPARTMENT_OPTIONS } from '../../constants/collegeData
 import toast from 'react-hot-toast'
 import { toastStyle } from '../../lib/toast.lib'
 import { useRemovePosition } from '../../hooks/admin/before-election.hook'
+import { useNavigate } from 'react-router-dom'
 
 /**
  * @param { Array } association It is the list items to be displayed
@@ -12,6 +13,7 @@ import { useRemovePosition } from '../../hooks/admin/before-election.hook'
  */
 function AddedPositions({ positions, edit = false }) {
 
+    const navigate = useNavigate()
     const { mutate } = useRemovePosition()
     const handleRemove = (id) => {
 
@@ -103,6 +105,7 @@ function AddedPositions({ positions, edit = false }) {
 
                                 { edit && <button
                                     type="button"
+                                    onClick={ () => navigate(`/admin/add/position?edit=true&id=${ item?._id }`) }
                                     className={`w-full mt-auto bg-linear-to-b from-[#474747] to-[#131313] hover:from-blue-600 hover:to-blue-800 text-white text-sm font-semibold py-2.5 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer ${edit ? "rounded-2xl" : "rounded-full"}`}
                                     >Edit</button> }
                                 <button

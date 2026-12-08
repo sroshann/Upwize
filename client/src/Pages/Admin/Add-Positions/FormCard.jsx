@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import Dropdown from '../../../components/Dropdown/Dropdown'
 import { CATEGORY_OPTIONS, GENDER_OPTIONS, BELONGS_TO } from "./AddPositionData"
-import { addPositionFormik } from '../../../formik/admin/before-election.formik'
+import { mutatePositionFormik } from '../../../formik/admin/before-election.formik'
 import { DEPARTMENT_OPTIONS, PROGRAM_OPTIONS } from '../../../constants/collegeData.constant'
+import { useSearchParams } from 'react-router-dom'
+import { useGetOnePosition } from '../../../hooks/admin/before-election.hook'
+import { queryClient, queryKeys } from '../../../lib/tanstack'
 
 function FormCard() {
 
@@ -10,7 +13,7 @@ function FormCard() {
     const [showGender, setShowGender] = useState(false) // Set whether gender is required
     const [showProgram, setShowProgram] = useState(false) // Set whether program is 
 
-    const formik = addPositionFormik()
+    const formik = mutatePositionFormik()
     const {
 
         belongsTo, category, department, 
@@ -46,6 +49,39 @@ function FormCard() {
     const removeResponsibility = (tag) => {
         formik.setFieldValue('responsibilities', responsibilities.filter((r) => r !== tag))
     }
+
+    const [ queryData ] = useSearchParams()
+    const edit = queryData.get('edit') === 'true'
+    const id = queryData.get('id')
+
+    // If the option is adding then it should not triggered, it handled in api file
+    const { data: position } = useGetOnePosition( edit ? id : null )
+
+    useEffect( () => {
+
+        if( edit && position ) {
+
+            formik.setValues({
+
+                edit, id : position?._id, belongsTo: position?.belongsTo,
+                category: position?.category, department: position?.department,
+                description: position?.description, gender: position?.gender,
+                position: position?.position, program: position?.program,
+                responsibilities: position?.responsibilities,
+                shortName: position?.shortName
+
+            })
+
+        }
+
+        return () => {
+
+            if( edit && position )
+                queryClient.removeQueries({ queryKey: queryKeys.singlePosition( position?._id ) })
+
+        }
+
+    }, [ position ] )
 
     return (
         <form onSubmit={formik.handleSubmit} className="bg-white rounded-[20px] sm:rounded-[22px] shadow-2xl p-5 sm:p-7 md:w-full w-[95%] mx-auto">
@@ -146,7 +182,7 @@ function FormCard() {
                 />
             </div>
             <button type="submit" className="w-full bg-linear-to-b from-[#474747] to-[#131313] hover:bg-[#0101DB] text-white font-semibold text-sm md:text-base py-3.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 mt-1">
-                Create association
+                { edit ? 'Update position' : 'Create position' }
             </button>
         </form>
     )

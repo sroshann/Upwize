@@ -1,21 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { addPartyFormik } from '../../../formik/admin/before-election.formik'
+import { mutatePartyFormik } from '../../../formik/admin/before-election.formik'
 import toast from 'react-hot-toast'
 import { toastStyle } from '../../../lib/toast.lib'
 import { validateImage } from '../../../utils/validate.utils'
 import { useSearchParams } from 'react-router-dom'
 import { useGetOneAssociation } from '../../../hooks/admin/before-election.hook'
+import { queryClient, queryKeys } from '../../../lib/tanstack'
 
 function FormCard() {
 
     const [logoPreview, setLogoPreview] = useState(null) // To preview logo
     const fileInputRef = useRef(null)
-    const formik = addPartyFormik({ setLogoPreview, fileInputRef })
-
+    const formik = mutatePartyFormik({ setLogoPreview, fileInputRef })
+    
     const [ queryData ] = useSearchParams() // Reading quries form url
     const edit = queryData.get('edit') === 'true'
     const id = queryData.get('id')
-
+    
     // If the option is adding then it should not triggered, it handled in api file
     const { data: association } = useGetOneAssociation( edit ? id : null )
     
@@ -26,13 +27,22 @@ function FormCard() {
             setLogoPreview( association?.logo )
             formik.setValues({
 
+                id: association?._id,
                 fullName: association?.fullName,
                 shortName: association?.shortName,
                 color: association?.color?.[0] ?? '#0865FF',
                 description: association?.description,
-                logo: association?.logo
+                logo: association?.logo,
+                edit
 
             })
+
+        }
+
+        return () => {
+
+            if( edit && association ) 
+                queryClient.removeQueries({ queryKey: queryKeys.singleAssociation( association?._id ) })
 
         }
 
