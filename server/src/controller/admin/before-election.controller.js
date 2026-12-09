@@ -203,10 +203,42 @@ export const updateAssociation = async ( request, response ) => {
 // Update position
 export const updatePosition = async ( request, response ) => {
 
+    const { id, belongsTo, category } = request?.body
+    const existing = await Position.findById( id )
+    if( !existing ) return response?.status( 404 ).json({ message: 'Position not found' })
+
+    // If belongs to is true ( yes ) and then it changed to false ( no ),
+    // then category, gender, program and department should be null
+    if( existing.belongsTo && !belongsTo ) {
+
+        request.body = {
+
+            ...request.body,
+            category: null, gender: null,
+            program: null, department: null
+
+        }
+
+    } 
+    // If the category is changed from 'gender' to 'program', then 'gender' should be null
+    else if( existing.category === 'g' && category === 'p' ) request.body.gender = null
+    // If the category is changed from 'program' to 'gender',
+    // then 'program' and 'department' should be null
+    else if( existing.category === 'p' && category === 'g' ) {
+
+        request.body = {
+
+            ...request.body,
+            program: null, department: null
+
+        }
+
+    }
+
     const { message, status } = await updateDocument(
 
         Position, redisCollections.positions,
-        request?.body, 'Position'
+        request.body, 'Position'
 
     )
     return response.status( status ).json({ message })
