@@ -1,6 +1,6 @@
 ﻿import { Association } from "../../models/association.model.js"
 import { validateImage } from "../../util/validateFile.util.js"
-import { uploadToCloudinary } from '../../lib/cloudinary.lib.js'
+import { cloudinaryRemove, cloudinaryUpload } from '../../lib/cloudinary.lib.js'
 import { redisCollections, setRedisHash } from "../../lib/redis.lib.js"
 import Position from "../../models/position.model.js"
 import { deleteDocument, fetchAllData, getOneDocument, isAlreadyInDB, updateDocument } from "../../util/database.js"
@@ -23,7 +23,7 @@ export const addAssociation = async (request, response) => {
             const imageResult = validateImage(logo)
             if (imageResult?.error) return response.status(400).json({ message: imageResult?.message })
 
-            const cloudinary = await uploadToCloudinary(imageResult?.file)
+            const cloudinary = await cloudinaryUpload(imageResult?.file)
             if (cloudinary?.error) return response.status(400).json({ message: cloudinary?.message })
 
             logo = cloudinary?.url
@@ -151,7 +151,7 @@ export const addCandidate = async (request, response) => {
             const imageResult = validateImage(profileImg)
             if (imageResult?.error) return response.status(400).json({ message: imageResult?.message })
 
-            const cloudinary = await uploadToCloudinary(imageResult?.file)
+            const cloudinary = await cloudinaryUpload(imageResult?.file)
             if (cloudinary?.error) return response.status(400).json({ message: cloudinary?.message })
 
             profileImg = cloudinary?.url
@@ -190,10 +190,31 @@ export const addCandidate = async (request, response) => {
 // Update association
 export const updateAssociation = async ( request, response ) => {
 
+    const { logo, id } = request?.body
+    const existing = await Association.findById( id )
+
+    if( existing.logo !== logo ) {
+
+        // Removing existing image from cloudinary
+        const remove = await cloudinaryRemove( existing.logo )
+        console.log('Remove = ', remove)
+        if( remove.status === 500 ) 
+            return response.status( remove?.status ).json({ message: remove?.message })
+            
+        // Then adding the new one
+        const upload = await cloudinaryUpload( logo )
+        console.log('Upload = ', upload)
+        if( upload.status === 500 || upload.status === 404 )
+            return response.status( remove?.status ).json({ message: upload?.message }) 
+
+        request.body.logo = upload.url
+
+    }
+
     const { message, status } = await updateDocument( 
         
         Association, redisCollections.associations, 
-        request?.body, 'Association' 
+        request?.body, 'association' 
     
     )
     return response.status( status ).json({ message })
@@ -238,7 +259,7 @@ export const updatePosition = async ( request, response ) => {
     const { message, status } = await updateDocument(
 
         Position, redisCollections.positions,
-        request.body, 'Position'
+        request.body, 'position'
 
     )
     return response.status( status ).json({ message })
